@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Acceso</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-body">
+  <main class="login-container">
+    <div class="brand" style="padding:0 0 18px;">
+      <div class="brand__logo">G</div>
+      <h1 class="brand__title">Gym System</h1>
+      <p class="brand__subtitle">Acceso al dashboard de gestión</p>
+    </div>
+
+    <h2>Bienvenido</h2>
+    <p>Ingresa para acceder a clientes, visitas, ventas, membresías, stock y finanzas.</p>
+
+    <div style="display:grid; gap:12px;">
+      <input class="login-input" type="text" id="usuario" placeholder="Usuario">
+      <input class="login-input" type="password" id="password" placeholder="Contraseña">
+      <button class="btn" onclick="login()">Entrar</button>
+      <p id="mensaje" class="small"></p>
+      
+    </div>
+  </main>
+
+  <script src="js/shared.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

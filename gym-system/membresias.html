@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Membresías</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Membresías</h1>
+          <p class="page-copy">Esta sección es solo de consulta. Las membresías se capturan y editan desde Clientes.</p>
+        </div>
+      </header>
+
+      <section class="metrics-grid" style="margin-bottom:20px;">
+        <article class="metric">
+          <p class="metric__label">Con membresía</p>
+          <p class="metric__value" id="membresias-count">0</p>
+          <p class="metric__foot">Clientes con vigencia registrada</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">Activas</p>
+          <p class="metric__value" id="membresias-active-count">0</p>
+          <p class="metric__foot">Membresías vigentes hoy</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">GOLD</p>
+          <p class="metric__value" id="membresias-gold-count">0</p>
+          <p class="metric__foot">Clientes en plan GOLD</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">DIAMOND</p>
+          <p class="metric__value" id="membresias-diamond-count">0</p>
+          <p class="metric__foot">Clientes en plan DIAMOND</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Clientes con membresía</h2>
+            <p class="panel__subtitle">Aquí solo se muestran los clientes que ya tienen plan, vigencia y fecha de vencimiento.</p>
+          </div>
+        </div>
+        <ul id="listaMembresias" class="list"></ul>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/shared.js"></script>
+  <script src="js/membresias.js"></script>
+</body>
+</html>

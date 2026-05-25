@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Stock</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Stock</h1>
+          <p class="page-copy">Control de inventario con edición y borrado profesional. Las ventas se hacen exclusivamente en el módulo de Ventas.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Productos</h2>
+            <p class="panel__subtitle">Agrega, edita o borra inventario desde esta sección.</p>
+          </div>
+          <span class="badge neutral">Productos: <span id="stock-count">0</span></span>
+          <span class="badge success">Unidades: <span id="stock-units">0</span></span>
+        </div>
+        <div class="input-row">
+          <input class="input" type="text" id="producto" placeholder="Nombre del producto">
+          <input class="input" type="number" id="precioCompra" placeholder="Precio de compra">
+          <input class="input" type="number" id="precioVenta" placeholder="Precio de venta">
+          <input class="input" type="number" id="cantidad" placeholder="Unidades en stock">
+          <button class="btn" onclick="agregarProducto()">Agregar</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Lista de productos</h2>
+            <p class="panel__subtitle">Cada producto solo permite editar o borrar.</p>
+          </div>
+        </div>
+        <ul id="listaProductos" class="list"></ul>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/shared.js"></script>
+  <script src="js/stock.js"></script>
+</body>
+</html>

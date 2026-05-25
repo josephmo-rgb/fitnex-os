@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Visitas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Visitas</h1>
+          <p class="page-copy">Sección complementaria del sistema, con la misma estética Stripe y componentes consistentes.</p>
+        </div>
+      </header>
+      
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Registro híbrido de visitas</h2>
+            <p class="panel__subtitle">Face ID primero. El nombre queda como respaldo si la cámara falla o no hay coincidencia.</p>
+          </div>
+          <span class="badge neutral">Hoy: <span id="visitas-count">0</span></span>
+        </div>
+
+        <div class="visits-grid">
+          <div class="camera-panel camera-panel--wide">
+            <div class="camera-frame camera-frame--large">
+              <video id="visit-face-video" autoplay playsinline muted></video>
+              <div class="camera-overlay">Face ID activo</div>
+            </div>
+            <canvas id="visit-face-canvas" width="640" height="480" hidden></canvas>
+            <p id="visit-face-status" class="notice" style="margin-top:14px;">Preparando cámara...</p>
+            <div id="visit-face-message" class="face-message info" style="margin-top:14px;">
+              <strong>Esperando validación</strong>
+              <span>Cuando el sistema reconozca un rostro, registrará la visita automáticamente.</span>
+            </div>
+          </div>
+
+          <div class="panel panel--compact">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">Respaldo manual</h2>
+                <p class="panel__subtitle">Solo si la cámara no funciona o no hubo reconocimiento.</p>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <input class="input span-2" type="text" id="nombre" placeholder="Nombre del cliente (opcional)">
+              <button class="btn" type="button" onclick="registrarVisita()">Registrar manualmente</button>
+            </div>
+
+            <p class="small" style="margin-top:12px;">Si el rostro se reconoce, el nombre manual no es necesario.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Historial</h2>
+            <p class="panel__subtitle">Entradas recientes del gimnasio. Las validaciones por Face ID muestran el distintivo <span class="visit-verified-inline">Verificado</span>.</p>
+          </div>
+        </div>
+        <ul id="listaVisitas" class="list"></ul>
+      </section>
+    
+    </main>
+  </div>
+  <script src="js/shared.js"></script>
+  <script src="js/face-id.js"></script>
+  <script src="js/visitas.js"></script>
+</body>
+</html>

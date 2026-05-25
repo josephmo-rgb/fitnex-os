@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+
+      <nav class="nav">
+        <a href="login.html">Dashboard <span>01</span></a>
+        <a href="#members">Members <span>02</span></a>
+        <a href="#accounting">Accounting <span>03</span></a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Vista General</h1>
+          <p class="page-copy">Dashboard donde se muestran las métricas más importantes del gimnasio en tiempo real.</p>
+        </div>
+        <div class="controls">
+          <span class="badge neutral">Tiempo real</span>
+          <span class="badge success">UX limpio</span>
+          <span class="badge warning">Finanzas pro</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Vista General</h2>
+            <p class="panel__subtitle">Métricas esenciales del gimnasio en una sola mirada.</p>
+          </div>
+          <div class="small" id="visit-label">—</div>
+        </div>
+
+                <div class="metrics-grid">
+          <article class="metric">
+            <p class="metric__label">Clientes</p>
+            <p class="metric__value" id="metric-clients">0</p>
+            <div class="metric__foot">Base registrada</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Visitas hoy</p>
+            <p class="metric__value" id="metric-visits">0</p>
+            <div class="metric__foot">Entradas del día</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Afluencia diaria</p>
+            <p class="metric__value" id="metric-daily-afluence">0</p>
+            <div class="metric__foot">Face ID + respaldo manual</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Ventas hoy</p>
+            <p class="metric__value" id="metric-sales">0</p>
+            <div class="metric__foot">Transacciones reales</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Ingresos del mes</p>
+            <p class="metric__value" id="metric-income">0</p>
+            <div class="metric__foot">Ventas acumuladas</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Estado del inventario</p>
+            <p class="metric__value" id="metric-stock">0</p>
+            <div class="metric__foot" id="capacity-label">0 unidades</div>
+          </article>
+
+          <article class="metric">
+            <p class="metric__label">Membresías activas</p>
+            <p class="metric__value" id="metric-memberships">0</p>
+            <div class="metric__foot" id="profit-label">0% margen neto</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="members">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Members</h2>
+            <p class="panel__subtitle">Tabla inteligente con estados tipo pill y filtrado rápido.</p>
+          </div>
+          <div class="controls">
+            <input id="member-search" class="input" style="min-width:220px" type="search" placeholder="Buscar miembro">
+            <select id="member-filter">
+              <option value="all">Todos</option>
+              <option value="activo">Activo</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Miembro</th>
+                <th>Estado</th>
+                <th>Membresía</th>
+                <th>Vencimiento</th>
+                <th>Último acceso</th>
+              </tr>
+            </thead>
+            <tbody id="members-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      
+<section class="panel accounting-pro" id="accounting">
+  <div class="panel__head">
+    <div>
+      <h2 class="panel__title">Finance Enterprise</h2>
+      <p class="panel__subtitle">Panel financiero conectado al flujo real de ventas y gastos del sistema.</p>
+    </div>
+    <span class="badge success" id="net-status">Sistema Activo</span>
+  </div>
+
+  <div class="finance-layout">
+    <div class="finance-left">
+      <div class="finance-top-grid">
+
+        <article class="finance-card glass">
+          <span class="finance-label">Ingresos Totales</span>
+          <h2 id="income-total">$0</h2>
+          <p>Mensual acumulado</p>
+        </article>
+
+        <article class="finance-card glass">
+          <span class="finance-label">Egresos Totales</span>
+          <h2 id="expenses-total">$0</h2>
+          <p>Costos operativos</p>
+        </article>
+
+        <article class="finance-card glass profit-card">
+          <span class="finance-label">Utilidad Neta</span>
+          <h2 id="profit-total">$0</h2>
+          <p id="margin-total">0% margen neto</p>
+        </article>
+
+      </div>
+
+      <div class="finance-form panel">
+        <div class="panel__head">
+          <div>
+            <h3 class="panel__title">Registrar Movimiento</h3>
+            <p class="panel__subtitle">Contabilidad rápida estilo ERP moderno.</p>
+          </div>
+        </div>
+
+        <form id="expense-form">
+          <div class="input-row">
+            <select id="expense-category" required>
+              <option value="">Categoría</option>
+              <option>Renta</option>
+              <option>Nómina</option>
+              <option>Marketing</option>
+              <option>Mantenimiento</option>
+              <option>Servicios</option>
+              <option>Equipamiento</option>
+            </select>
+
+            <input id="expense-amount" class="input" type="number" placeholder="Monto">
+
+            <input id="expense-note" class="input" type="text" placeholder="Descripción rápida">
+          </div>
+
+          <div class="finance-actions">
+            <button class="btn" type="submit">Registrar gasto</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="recent-expenses panel">
+        <div class="panel__head">
+          <div>
+            <h3 class="panel__title">Actividad reciente</h3>
+            <p class="panel__subtitle">Entradas, ventas y movimientos con señal visual para accesos verificados.</p>
+          </div>
+        </div>
+
+        <div id="expense-list" class="expense-table"></div>
+      </div>
+    </div>
+
+    <div class="finance-right">
+      <div class="panel chart-panel">
+        <div class="panel__head">
+          <div>
+            <h3 class="panel__title">Analytics Financiero</h3>
+            <p class="panel__subtitle">Ingresos vs egresos y comportamiento financiero.</p>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="finance-chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

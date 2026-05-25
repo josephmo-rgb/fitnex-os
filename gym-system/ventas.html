@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Mi Tienda</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Mi Tienda</h1>
+          <p class="page-copy">Cada venta exige un ID de miembro. DIAMOND aplica automáticamente 5% de descuento al validar el código.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Resumen de tienda</h2>
+            <p class="panel__subtitle">Catálogo sincronizado con el stock y ventas en tiempo real.</p>
+          </div>
+          <span class="badge neutral">Ventas hoy: <span id="ventas-count">0</span></span>
+        </div>
+        <div class="metrics-grid" style="margin-top: 6px;">
+          <article class="metric">
+            <p class="metric__label">Ingresos mensuales</p>
+            <p class="metric__value" id="tienda-income">0</p>
+            <div class="metric__foot">Ventas reales del mes</div>
+          </article>
+          <article class="metric">
+            <p class="metric__label">Stock disponible</p>
+            <p class="metric__value" id="tienda-stock">0</p>
+            <div class="metric__foot">Unidades actuales</div>
+          </article>
+          <article class="metric">
+            <p class="metric__label">Catálogo</p>
+            <p class="metric__value" id="tienda-products">5</p>
+            <div class="metric__foot">Productos visibles</div>
+          </article>
+        </div>
+
+        <div class="input-row" style="margin-top:14px;">
+          <select class="input" id="sale-client"></select>
+          <span class="small" id="sale-client-info"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Catálogo disponible</h2>
+            <p class="panel__subtitle">Productos predeterminados y nuevos artículos agregados desde Stock.</p>
+          </div>
+        </div>
+        <div id="store-grid" class="store-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Ventas recientes</h2>
+            <p class="panel__subtitle">Registro real de transacciones.</p>
+          </div>
+        </div>
+        <ul id="listaVentas" class="list"></ul>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/shared.js"></script>
+  <script src="js/ventas.js"></script>
+</body>
+</html>

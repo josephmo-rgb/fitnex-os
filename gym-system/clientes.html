@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Clientes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Gestión clara, rápida y elegante</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Clientes</h1>
+          <p class="page-copy">Alta de clientes con captura facial y selección de membresía en el mismo registro.</p>
+        </div>
+      </header>
+
+      <section class="metrics-grid" style="margin-bottom:20px;">
+        <article class="metric">
+          <p class="metric__label">Clientes registrados</p>
+          <p class="metric__value" id="clientes-count-top">0</p>
+          <p class="metric__foot">Base de identidad y Face ID</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">Membresías activas</p>
+          <p class="metric__value" id="clientes-active-count">0</p>
+          <p class="metric__foot">Vigencias vigentes en el sistema</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">Con Face ID listo</p>
+          <p class="metric__value" id="clientes-face-count">0</p>
+          <p class="metric__foot">Clientes con descriptor guardado</p>
+        </article>
+        <article class="metric">
+          <p class="metric__label">Próximo vencimiento</p>
+          <p class="metric__value" id="clientes-next-expiration">—</p>
+          <p class="metric__foot">Membresía que vence primero</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Estado rápido de cliente</h2>
+            <p class="panel__subtitle">Selecciona un cliente para ver su membresía actual, vencimiento y estado Face ID.</p>
+          </div>
+        </div>
+        <div class="input-row">
+          <select class="input" id="client-focus-select">
+            <option value="">Selecciona un cliente</option>
+          </select>
+        </div>
+        <div class="metrics-grid" style="margin-top:16px;">
+          <article class="metric">
+            <p class="metric__label">Cliente</p>
+            <p class="metric__value" id="client-focus-name">—</p>
+            <p class="metric__foot" id="client-focus-code">Sin selección</p>
+          </article>
+          <article class="metric">
+            <p class="metric__label">Membresía</p>
+            <p class="metric__value" id="client-focus-plan">—</p>
+            <p class="metric__foot" id="client-focus-status">Sin membresía activa</p>
+          </article>
+          <article class="metric">
+            <p class="metric__label">Vencimiento</p>
+            <p class="metric__value" id="client-focus-end">—</p>
+            <p class="metric__foot" id="client-focus-start">Inicio pendiente</p>
+          </article>
+          <article class="metric">
+            <p class="metric__label">Face ID</p>
+            <p class="metric__value" id="client-focus-face">—</p>
+            <p class="metric__foot" id="client-focus-face-foot">Descriptor no registrado</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Registrar cliente</h2>
+            <p class="panel__subtitle">Completa los datos personales y captura el rostro desde la webcam.</p>
+          </div>
+          <span class="badge neutral">Total: <span id="clientes-count">0</span></span>
+        </div>
+
+        <form id="client-form" class="face-layout">
+          <div class="face-form">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="client-name">Nombre completo</label>
+                <input class="input" id="client-name" type="text" placeholder="Nombre completo" required>
+              </div>
+              <div class="field">
+                <label for="client-birthday">Fecha de cumpleaños</label>
+                <input class="input" id="client-birthday" type="date" required>
+              </div>
+              <div class="field">
+                <label for="client-phone">Teléfono</label>
+                <input class="input" id="client-phone" type="tel" placeholder="10 dígitos" required>
+              </div>
+              <div class="field span-2">
+                <label for="client-membership">Plan</label>
+                <select id="client-membership" class="input" required>
+                  <option value="">Selecciona un tipo</option>
+                  <option value="GOLD">GOLD</option>
+                  <option value="DIAMOND">DIAMOND</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="client-membership-duration">Vigencia</label>
+                <select id="client-membership-duration" class="input" required>
+                  <option value="">Selecciona una vigencia</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <p class="small" id="client-membership-quote">Selecciona plan y vigencia para ver el precio.</p>
+              </div>
+            </div>
+
+            <div class="controls" style="margin-top:14px;">
+              <button type="button" class="btn btn-secondary" id="start-camera">Activar cámara</button>
+              <button type="button" class="btn" id="capture-face">Capturar foto</button>
+              <button type="submit" class="btn btn-success" id="save-client">Guardar cliente</button>
+            </div>
+
+            <p id="client-status" class="notice" style="margin-top:14px;">Listo para iniciar la captura facial.</p>
+            <p class="small" style="margin-top:10px;">Los modelos de reconocimiento se buscan en <code>/models</code>. Si no están disponibles, el sistema guarda la foto y deja la estructura lista para integración.</p>
+          </div>
+
+          <div class="camera-panel">
+            <div class="camera-frame">
+              <video id="client-video" autoplay playsinline muted></video>
+              <div class="camera-overlay">Rostro en cámara</div>
+            </div>
+            <canvas id="client-canvas" width="640" height="480" hidden></canvas>
+            <div class="face-preview-card">
+              <h3>Vista previa</h3>
+              <div class="face-preview">
+                <img id="client-preview" alt="Vista previa facial">
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title">Lista de clientes</h2>
+            <p class="panel__subtitle">Cada registro queda preparado con su rostro y datos personales.</p>
+          </div>
+        </div>
+        <ul id="listaClientes" class="list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/face-id.js"></script>
+  <script src="js/clientes.js"></script>
+
+  <script id="fallback-init-clientes">
+    window.addEventListener('load', () => {
+      if (typeof window.initClientEnrollment === 'function') {
+        window.initClientEnrollment();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym System | Face ID</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">G</div>
+        <h2 class="brand__title">Gym System</h2>
+        <p class="brand__subtitle">Recepción con reconocimiento facial</p>
+      </div>
+      <nav class="nav">
+        <a href="login.html">Dashboard</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="visitas.html">Visitas</a>
+        <a href="acceso-facial.html">Face ID</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="membresias.html">Membresías</a>
+        <a href="stock.html">Stock</a>
+      </nav>
+      <div class="sidebar__footer">
+        <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Control de acceso Face ID</h1>
+          <p class="page-copy">Pantalla dedicada para validar rostros, comprobar membresía vigente y registrar entradas automáticas.</p>
+        </div>
+        <button id="toggle-face-access" class="btn btn-secondary" type="button">Detener escaneo</button>
+      </header>
+
+      <section class="panel">
+        <div class="face-access-grid">
+          <div class="camera-panel camera-panel--wide">
+            <div class="camera-frame camera-frame--large">
+              <video id="face-access-video" autoplay playsinline muted></video>
+              <div class="camera-overlay">Escaneo activo</div>
+            </div>
+            <canvas id="face-access-canvas" width="640" height="480" hidden></canvas>
+            <p id="face-access-status" class="notice" style="margin-top:14px;">Preparando cámara...</p>
+          </div>
+
+          <div class="face-sidebar-panel">
+            <div id="face-access-welcome" class="face-message info">
+              <strong>Esperando rostro</strong>
+              <span>La validación aparecerá aquí cuando el sistema detecte un cliente.</span>
+            </div>
+
+            <div class="panel" style="margin-top:18px;">
+              <div class="panel__head">
+                <div>
+                  <h2 class="panel__title">Accesos recientes</h2>
+                  <p class="panel__subtitle">Registro visible para recepción.</p>
+                </div>
+              </div>
+              <ul id="face-access-list" class="list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/face-id.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof initFaceAccessScanner === 'function') initFaceAccessScanner();
+    });
+  </script>
+</body>
+</html>
